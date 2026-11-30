@@ -1,5 +1,5 @@
 {
   "name": "Souliss Home Assistant Integration",
-  "homeassistant": "2026.4.0",
+  "homeassistant": "2026.11.0",
   "render_readme": true
 }

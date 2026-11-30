@@ -28,7 +28,7 @@ class SoulissClimate(SoulissEntity, ClimateEntity):
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT, HVACMode.COOL]
     _attr_fan_modes = [FAN_AUTO, FAN_OFF, FAN_LOW, FAN_MEDIUM, FAN_HIGH]
     _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.FAN_MODE
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
     _attr_min_temp = -20
     _attr_max_temp = 50
@@ -38,11 +38,11 @@ class SoulissClimate(SoulissEntity, ClimateEntity):
         return self.typical.payload[0] if self.typical.payload else None
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return half_to_float(self.typical.payload[1:3]) if len(self.typical.payload) >= 3 else None
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return half_to_float(self.typical.payload[3:5]) if len(self.typical.payload) >= 5 else None
 
     @property

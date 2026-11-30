@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3.6] - 2026-11-30
+
+### Changed
+
+- **Climate (T31) uses the native temperature API** introduced in Home Assistant 2026.11: `_attr_native_temperature_unit`, `native_current_temperature` and `native_target_temperature` instead of `_attr_temperature_unit`, `current_temperature` and `target_temperature`. Removes the deprecation warnings logged at startup; the old names stop working in Home Assistant 2027.11.
+- **Minimum Home Assistant version is now 2026.11.0** (`hacs.json`), because older versions do not read the native properties.
+
 ## [0.1.0-alpha.3.5] - 2026-10-24
 
 ### Changed
@@ -84,7 +91,10 @@ First version published in this repository.
 - Restored the stable primary entity unique IDs used by alpha.2. Alpha.3 had appended `_main` to them, which duplicated every existing entity.
 - On startup, obsolete registry entries created only by alpha.3 are removed: the duplicated `_main` entities and the default `_sleep_default` timed buttons.
 
-[Unreleased]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/compare/v0.1.0-alpha.3.3...HEAD
+[Unreleased]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/compare/v0.1.0-alpha.3.6...HEAD
+[0.1.0-alpha.3.6]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/releases/tag/v0.1.0-alpha.3.6
+[0.1.0-alpha.3.5]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/releases/tag/v0.1.0-alpha.3.5
+[0.1.0-alpha.3.4]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/releases/tag/v0.1.0-alpha.3.4
 [0.1.0-alpha.3.3]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/releases/tag/v0.1.0-alpha.3.3
 [0.1.0-alpha.3.2]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/releases/tag/v0.1.0-alpha.3.2
 [0.1.0-alpha.3.1]: https://github.com/lbokor78/Souliss---Home-Assistant-integration/tree/0751538
